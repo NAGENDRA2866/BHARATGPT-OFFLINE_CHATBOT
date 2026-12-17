@@ -4,7 +4,6 @@ from langchain_community.chat_message_histories import StreamlitChatMessageHisto
 from streamlit_mic_recorder import mic_recorder
 from utils import save_chat_history_json, get_timestamp, load_chat_history_json
 from audio_handler import transcribe_audio
-from image_handler import answer_image_question
 from pdf_handler import add_documents_to_db
 from html_templates import (
     get_bot_template,
@@ -154,6 +153,8 @@ def main():
             try:
                 user_question = st.session_state.user_question.strip()
                 if uploaded_image:
+                    from image_handler import answer_image_question
+
                     image_question = user_question or "Describe this image."
                     llm_response = answer_image_question(
                         uploaded_image.getvalue(),
